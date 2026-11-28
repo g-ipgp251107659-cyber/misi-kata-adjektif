@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Kata Adjektif: Pengembaraan Lautan | JOM BACA!</title>
+  <!-- Tailwind CSS untuk susun atur responsif -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fon mesra kanak-kanak: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       GAYA TERSUAI & ANIMASI TEMA PENGEMBARAAN LAUTAN (JOM BACA!)
+       ========================================================================== */
+    :root {
+      --ocean-deep: #0369a1;
+      --ocean-mid: #0284c7;
+      --ocean-light: #38bdf8;
+      --ocean-pale: #e0f2fe;
+      --sun-yellow: #facc15;
+      --sun-gold: #eab308;
+      --warm-orange: #f97316;
+      --deep-orange: #ea580c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #7dd3fc 85%, #0284c7 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Butang 3D Lembut Mesra Kanak-Kanak */
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+      user-select: none;
+    }
+    .btn-3d:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 7px 0 rgba(0, 0, 0, 0.18);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 55%, #ea580c 100%);
+      box-shadow: 0 6px 0 #9a3412, 0 10px 20px rgba(234, 88, 12, 0.35);
+    }
+    .btn-orange:hover:not(:disabled) {
+      box-shadow: 0 8px 0 #9a3412, 0 14px 24px rgba(234, 88, 12, 0.4);
+    }
+    .btn-orange:active:not(:disabled) {
+      box-shadow: 0 2px 0 #9a3412;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #fde047 0%, #facc15 60%, #eab308 100%);
+      box-shadow: 0 5px 0 #a16207, 0 8px 16px rgba(234, 179, 8, 0.3);
+    }
+    .btn-yellow:active:not(:disabled) {
+      box-shadow: 0 1px 0 #a16207;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 65%, #0369a1 100%);
+      box-shadow: 0 5px 0 #075985, 0 8px 16px rgba(2, 132, 199, 0.3);
+    }
+    .btn-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 #075985;
+    }
+
+    /* Animasi Kapal Layar Berayun Lembut */
+    @keyframes shipRock {
+      0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
+      50% { transform: translateY(-8px) rotate(2.2deg); }
+    }
+    .animate-ship {
+      animation: shipRock 4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Animasi Awan Anime Terapung */
+    @keyframes cloudDriftSlow {
+      0% { transform: translateX(-12vw); }
+      100% { transform: translateX(112vw); }
+    }
+    .cloud-drift-1 {
+      animation: cloudDriftSlow 48s linear infinite;
+    }
+    .cloud-drift-2 {
+      animation: cloudDriftSlow 65s linear infinite;
+      animation-delay: -22s;
+    }
+
+    /* Animasi Ombak Laut Berlapis */
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-25%); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes waveMoveReverse {
+      0% { transform: translateX(-25%); }
+      50% { transform: translateX(0); }
+      100% { transform: translateX(-25%); }
+    }
+    .wave-layer-1 {
+      animation: waveMove 14s ease-in-out infinite;
+    }
+    .wave-layer-2 {
+      animation: waveMoveReverse 10s ease-in-out infinite;
+    }
+
+    /* Animasi Sinaran Matahari Berputar */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-sun-rays {
+      animation: spinSlow 36s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Animasi Jawapan Betul (Lonjakan & Kilauan) */
+    @keyframes correctPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.05); }
+      70% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    .animate-correct {
+      animation: correctPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Animasi Jawapan Salah (Gegaran Lembut) */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-wrong {
+      animation: gentleShake 0.42s ease-in-out;
+    }
+
+    /* Animasi Kemunculan Kad */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Animasi Mata Terapung (+10) */
+    @keyframes floatScore {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      50% { opacity: 1; transform: translateY(-28px) scale(1.15); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1); }
+    }
+    .animate-float-score {
+      animation: floatScore 0.95s ease-out forwards;
+    }
+
+    /* Kad Pulau Interaktif */
+    .island-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .island-card:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    /* Kanvas Konfeti di Lapisan Atas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col min-h-screen select-none">
+
+  <!-- KANVAS KONFETI PERAYAAN -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- LATAR BELAKANG BERANIMASI (AWAN & OMBAK LAUTAN) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Matahari Anime Bersinar di Penjuru Kanan Atas -->
+    <div class="absolute -top-10 -right-10 w-44 h-44 sm:w-60 sm:h-60 opacity-85">
+      <svg viewBox="0 0 200 200" class="w-full h-full">
+        <g class="animate-sun-rays">
+          <circle cx="100" cy="100" r="85" fill="none" stroke="#fde047" stroke-width="14" stroke-dasharray="14 16" opacity="0.65" />
+        </g>
+        <circle cx="100" cy="100" r="54" fill="#fef08a" opacity="0.6" />
+        <circle cx="100" cy="100" r="42" fill="#facc15" />
+      </svg>
+    </div>
+
+    <!-- Awan Anime 1 -->
+    <div class="cloud-drift-1 absolute top-20 left-0 w-36 sm:w-48 opacity-85">
+      <svg viewBox="0 0 200 80" class="w-full h-auto">
+        <path d="M35 65 H165 A22 22 0 0 0 165 22 A28 28 0 0 0 115 12 A32 32 0 0 0 58 22 A22 22 0 0 0 35 65 Z" fill="#ffffff" />
+        <path d="M35 65 H165 A18 18 0 0 1 150 72 H45 A15 15 0 0 1 35 65 Z" fill="#e0f2fe" />
+      </svg>
+    </div>
+
+    <!-- Awan Anime 2 -->
+    <div class="cloud-drift-2 absolute top-36 left-0 w-28 sm:w-40 opacity-75">
+      <svg viewBox="0 0 200 80" class="w-full h-auto">
+        <path d="M30 62 H160 A20 20 0 0 0 160 24 A25 25 0 0 0 112 16 A28 28 0 0 0 55 25 A20 20 0 0 0 30 62 Z" fill="#ffffff" />
+      </svg>
+    </div>
+
+    <!-- Ombak Laut Berlapis di Bahagian Bawah -->
+    <div class="absolute bottom-0 left-0 w-full h-28 sm:h-36 overflow-hidden">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="wave-layer-2 absolute bottom-0 left-0 w-[200%] h-24 sm:h-32 opacity-75">
+        <path d="M0,64 C180,120 360,10 540,64 C720,120 900,10 1080,64 C1260,120 1350,30 1440,64 L1440,160 L0,160 Z" fill="#0284c7" />
+      </svg>
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" class="wave-layer-1 absolute bottom-0 left-0 w-[200%] h-20 sm:h-28">
+        <path d="M0,80 C200,20 400,130 600,80 C800,30 1000,130 1200,80 C1320,50 1380,90 1440,80 L1440,160 L0,160 Z" fill="#0369a1" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       1. BAR KAWALAN ATAS (SENTIASA TERPAPAR)
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b-4 border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Lencana Projek JOM BACA! -->
+      <button onclick="game.goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none" title="Kembali ke Halaman Utama">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <!-- Ikon Kemudi Kapal Mini -->
+          <svg viewBox="0 0 36 36" class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="18" cy="18" r="9" />
+            <circle cx="18" cy="18" r="2.5" fill="currentColor" />
+            <path d="M18 3v6M18 27v6M3 18h6M27 18h6M7.4 7.4l4.2 4.2M24.4 24.4l4.2 4.2M28.6 7.4l-4.2 4.2M11.6 24.4l-4.2 4.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block px-2 py-0.5 text-[11px] sm:text-xs font-extrabold tracking-wide uppercase rounded-full bg-amber-300 text-amber-950">
+            JOM BACA! • Bahasa Melayu Tahun 3
+          </span>
+          <p class="font-display font-bold text-sm sm:text-base text-sky-900 leading-tight">
+            Pengembaraan Lautan
+          </p>
+        </div>
+      </button>
+
+      <!-- Penunjuk Markah, Kemajuan Pulau, Lencana & Kawalan Bunyi -->
+      <div class="flex items-center gap-1.5 sm:gap-3 ml-auto">
+        <!-- Jumlah Markah Sesi -->
+        <div id="topbar-score-box" class="relative flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 px-2.5 sm:px-3.5 py-1.5 rounded-2xl shadow-inner">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 shrink-0" fill="currentColor">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" stroke="#d97706" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <div class="leading-none">
+            <span class="hidden md:block text-[10px] font-bold uppercase text-amber-700">Markah</span>
+            <span id="topbar-score" class="font-display font-bold text-sm sm:text-lg text-amber-900">0</span>
+            <span class="text-xs font-bold text-amber-700">Mata</span>
+          </div>
+        </div>
+
+        <!-- Kemajuan Pulau -->
+        <button onclick="game.goMap()" class="flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 px-2.5 sm:px-3.5 py-1.5 rounded-2xl transition-colors" title="Lihat Peta Pulau">
+          <span class="text-base sm:text-lg">🏝️</span>
+          <div class="leading-none text-left">
+            <span class="hidden md:block text-[10px] font-bold uppercase text-sky-700">Pulau</span>
+            <span id="topbar-islands" class="font-display font-bold text-sm sm:text-base text-sky-900">0/4</span>
+          </div>
+        </button>
+
+        <!-- Butang Koleksi Lencana -->
+        <button onclick="game.openBadgesModal()" class="flex items-center gap-1.5 bg-orange-50 hover:bg-orange-100 border-2 border-orange-300 px-2.5 sm:px-3.5 py-1.5 rounded-2xl transition-colors" title="Koleksi Lencana Pencapaian">
+          <span class="text-base sm:text-lg">🏅</span>
+          <div class="leading-none text-left">
+            <span class="hidden md:block text-[10px] font-bold uppercase text-orange-700">Lencana</span>
+            <span id="topbar-badges" class="font-display font-bold text-sm sm:text-base text-orange-900">0/5</span>
+          </div>
+        </button>
+
+        <!-- Butang Kawalan Kesan Bunyi -->
+        <button id="btn-sound-toggle" onclick="game.toggleSound()" class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 text-sky-800 transition-colors" aria-label="Kawal Kesan Bunyi" title="Hidupkan atau Senyapkan Bunyi">
+          <!-- Ikon Bunyi Aktif (Dikemas kini oleh JS) -->
+          <svg id="icon-sound-on" viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.2"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 hidden text-rose-600" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       RUANG KANDUNGAN UTAMA PERMAINAN (SKRIN DINAMIK)
+       ========================================================================== -->
+  <main id="app-container" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 pb-28 sm:pb-32 flex flex-col justify-center">
+    <!-- Skrin semasa akan dijana secara dinamik di sini -->
+  </main>
+
+  <!-- ==========================================================================
+       MODAL KOLEKSI LENCANA PENCAPAIAN
+       ========================================================================== -->
+  <div id="badges-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border-4 border-amber-300 max-w-2xl w-full p-5 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto screen-enter">
+      <div class="flex items-center justify-between border-b-2 border-sky-100 pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-3xl">🏆</span>
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-sky-900">Koleksi Lencana Harta Karun</h2>
+            <p class="text-xs sm:text-sm font-semibold text-slate-600">Tamatkan setiap pulau untuk membuka kunci semua lencana!</p>
+          </div>
+        </div>
+        <button onclick="game.closeBadgesModal()" class="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 font-bold text-xl flex items-center justify-center transition-colors" aria-label="Tutup">
+          ✕
+        </button>
+      </div>
+
+      <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Kad lencana dijana oleh JS -->
+      </div>
+
+      <div class="mt-6 text-center">
+        <button onclick="game.closeBadgesModal()" class="btn-3d btn-blue text-white font-display font-bold px-8 py-3 rounded-2xl text-base sm:text-lg">
+          Tutup Koleksi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL PENGESAHAN SET SEMULA (MENGGANTIKAN CONFIRM() PELAYAR)
+       ========================================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border-4 border-orange-300 max-w-md w-full p-6 shadow-2xl text-center screen-enter">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-orange-100 flex items-center justify-center text-3xl">
+        🧭
+      </div>
+      <h3 class="font-display font-bold text-xl sm:text-2xl text-sky-950 mb-2">Mula Pengembaraan Baharu?</h3>
+      <p class="text-sm sm:text-base text-slate-600 font-semibold mb-6">
+        Semua markah semasa dan lencana dalam sesi ini akan ditetapkan semula kepada sifar. Adakah kamu pasti?
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="game.closeConfirmModal()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold px-6 py-3 rounded-2xl">
+          Batal
+        </button>
+        <button onclick="game.confirmResetSession()" class="btn-3d btn-orange text-white font-display font-bold px-6 py-3 rounded-2xl">
+          Ya, Set Semula!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       ENJIN KESAN BUNYI WEB AUDIO API (TANPA FAIL LUAR)
+       ========================================================================== */
+    class SoundEngine {
+      constructor() {
+        this.muted = false;
+        this.ctx = null;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        if (!this.muted) {
+          this.playClick();
+        }
+        return this.muted;
+      }
+
+      // Bunyi klik butang lembut & ceria
+      playClick() {
+        if (this.muted) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.085);
+        } catch (e) {}
+      }
+
+      // Bunyi jawapan betul (Arpeggio gemerlapan C5 -> E5 -> G5 -> C6)
+      playCorrect() {
+        if (this.muted) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const now = this.ctx.currentTime + idx * 0.075;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+          });
+        } catch (e) {}
+      }
+
+      // Bunyi jawapan salah (Nada lembut & mesra, tidak mengejutkan)
+      playWrong() {
+        if (this.muted) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const notes = [330, 261.63];
+          notes.forEach((freq, idx) => {
+            const now = this.ctx.currentTime + idx * 0.14;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.27);
+          });
+        } catch (e) {}
+      }
+
+      // Bunyi kipas kemenangan apabila tamat pulau atau menang keseluruhan
+      playFanfare() {
+        if (this.muted) return;
+        try {
+          this.initContext();
+          if (!this.ctx) return;
+          const melody = [
+            { f: 523.25, t: 0, d: 0.14 },
+            { f: 659.25, t: 0.14, d: 0.14 },
+            { f: 783.99, t: 0.28, d: 0.14 },
+            { f: 1046.50, t: 0.44, d: 0.36 },
+            { f: 783.99, t: 0.82, d: 0.14 },
+            { f: 1046.50, t: 0.98, d: 0.55 }
+          ];
+          melody.forEach(item => {
+            const now = this.ctx.currentTime + item.t;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(item.f, now);
+            gain.gain.setValueAtTime(0.2, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + item.d);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + item.d + 0.02);
+          });
+        } catch (e) {}
+      }
+    }
+
+    /* ==========================================================================
+       ILUSTRASI SVG TERSUAI BERKUALITI TINGGI (KAPAL, 4 PULAU & 5 LENCANA)
+       ========================================================================== */
+    const SVG_ASSETS = {
+      // Kapal Layar Pengembaraan Utama (Gaya Anime Ceria)
+      heroShip: `
+        <svg viewBox="0 0 380 250" class="w-full h-auto max-w-[360px] mx-auto drop-shadow-md">
+          <!-- Lingkaran Cahaya Latar -->
+          <circle cx="190" cy="135" r="102" fill="#e0f2fe" stroke="#bae6fd" stroke-width="4" />
+          <circle cx="190" cy="135" r="84" fill="#ffffff" opacity="0.65" />
+
+          <!-- Burung Camar Anime -->
+          <path d="M78 68 Q88 58 96 68 Q104 58 114 68" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round" />
+          <path d="M275 55 Q283 47 290 55 Q297 47 305 55" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round" />
+
+          <!-- Kumpulan Kapal Berayun -->
+          <g class="animate-ship">
+            <!-- Tiang Layar Utama & Depan -->
+            <rect x="184" y="34" width="8" height="135" rx="4" fill="#92400e" />
+            <rect x="132" y="64" width="6" height="105" rx="3" fill="#92400e" />
+
+            <!-- Bendera Puncak Kuning-Oren Berkibar -->
+            <path d="M192 36 L236 45 L192 56 Z" fill="#f97316" />
+            <path d="M192 36 L216 41 L192 50 Z" fill="#facc15" />
+
+            <!-- Layar Besar Utama (Putih dengan Jalur Oren-Kuning) -->
+            <path d="M192 56 Q256 96 244 152 L192 152 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <path d="M192 98 Q236 112 245 128 L192 128 Z" fill="#facc15" />
+            <path d="M192 114 Q238 124 244 136 L192 136 Z" fill="#f97316" />
+
+            <!-- Layar Hadapan (Jib) -->
+            <path d="M132 72 Q88 106 86 150 L132 150 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <path d="M138 78 Q174 106 178 148 L138 148 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- Badan Kapal Layar (Kayu Oren-Coklat & Jalur Kuning) -->
+            <path d="M74 154 L302 154 L274 198 Q188 208 104 198 Z" fill="#ea580c" stroke="#9a3412" stroke-width="3" stroke-linejoin="round" />
+            <path d="M82 164 L294 164 L288 175 L88 175 Z" fill="#facc15" />
+
+            <!-- Tingkap Bulat Kapal (Portholes) -->
+            <circle cx="136" cy="184" r="7" fill="#e0f2fe" stroke="#9a3412" stroke-width="2.5" />
+            <circle cx="172" cy="186" r="7" fill="#e0f2fe" stroke="#9a3412" stroke-width="2.5" />
+            <circle cx="208" cy="186" r="7" fill="#e0f2fe" stroke="#9a3412" stroke-width="2.5" />
+            <circle cx="244" cy="184" r="7" fill="#e0f2fe" stroke="#9a3412" stroke-width="2.5" />
+
+            <!-- Muncung Depan Kapal (Bowsprit) -->
+            <line x1="78" y1="156" x2="46" y2="142" stroke="#92400e" stroke-width="6" stroke-linecap="round" />
+            <circle cx="45" cy="141" r="5" fill="#facc15" />
+          </g>
+
+          <!-- Percikan Ombak di Kaki Kapal -->
+          <path d="M55 202 Q105 188 150 202 Q195 215 240 200 Q285 188 328 204 L328 225 L55 225 Z" fill="#0284c7" />
+          <path d="M70 212 Q125 198 185 212 Q245 224 310 210" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      `,
+
+      // Kapal Mini untuk Bar Kemajuan Soalan
+      miniShip: `
+        <svg viewBox="0 0 64 56" class="w-10 h-10 sm:w-12 sm:h-12 drop-shadow">
+          <rect x="30" y="6" width="3" height="32" fill="#92400e" />
+          <path d="M33 7 L49 12 L33 17 Z" fill="#f97316" />
+          <path d="M33 17 Q52 26 48 37 L33 37 Z" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+          <path d="M28 19 Q14 27 15 37 L28 37 Z" fill="#facc15" />
+          <path d="M10 38 L54 38 L47 49 L17 49 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="1.5" />
+        </svg>
+      `,
+
+      // 4 Ilustrasi Pulau Unik
+      islands: {
+        warna: `
+          <svg viewBox="0 0 180 130" class="w-full h-32 mx-auto">
+            <!-- Pelangi Ceria -->
+            <path d="M35 85 A55 55 0 0 1 145 85" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" />
+            <path d="M41 85 A49 49 0 0 1 139 85" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" />
+            <path d="M47 85 A43 43 0 0 1 133 85" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" />
+            <path d="M53 85 A37 37 0 0 1 127 85" fill="none" stroke="#3b82f6" stroke-width="6" stroke-linecap="round" />
+            <!-- Pasir Pulau -->
+            <path d="M22 102 Q90 68 158 102 Z" fill="#fde047" stroke="#eab308" stroke-width="2" />
+            <!-- Permata Warna-Warni -->
+            <polygon points="64,88 74,72 84,88 74,98" fill="#ec4899" stroke="#ffffff" stroke-width="1.5" />
+            <polygon points="90,84 102,64 114,84 102,96" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5" />
+            <polygon points="116,90 124,77 132,90 124,98" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" />
+            <!-- Air Laut -->
+            <path d="M12 104 Q50 96 90 104 Q130 112 168 104 L168 118 L12 118 Z" fill="#0284c7" />
+          </svg>
+        `,
+        ukuran: `
+          <svg viewBox="0 0 180 130" class="w-full h-32 mx-auto">
+            <!-- Pasir Pulau -->
+            <path d="M20 102 Q90 72 160 102 Z" fill="#fde047" stroke="#eab308" stroke-width="2" />
+            <!-- Menara Tinggi -->
+            <rect x="62" y="34" width="22" height="58" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="2" />
+            <rect x="62" y="48" width="22" height="10" fill="#f97316" />
+            <rect x="62" y="68" width="22" height="10" fill="#f97316" />
+            <polygon points="58,34 73,18 88,34" fill="#ea580c" />
+            <!-- Pokok Kelapa Tinggi & Rendah -->
+            <path d="M112 90 Q116 62 110 42" fill="none" stroke="#92400e" stroke-width="5" stroke-linecap="round" />
+            <path d="M110 42 Q94 36 88 46 M110 42 Q126 36 132 46 M110 42 Q98 28 110 26 M110 42 Q122 28 112 26" stroke="#16a34a" stroke-width="4" stroke-linecap="round" />
+            <!-- Batu Besar dan Batu Kecil -->
+            <ellipse cx="44" cy="92" rx="14" ry="10" fill="#94a3b8" />
+            <ellipse cx="134" cy="94" rx="7" ry="5" fill="#cbd5e1" />
+            <!-- Air Laut -->
+            <path d="M12 104 Q50 96 90 104 Q130 112 168 104 L168 118 L12 118 Z" fill="#0284c7" />
+          </svg>
+        `,
+        sifat: `
+          <svg viewBox="0 0 180 130" class="w-full h-32 mx-auto">
+            <!-- Pasir Pulau -->
+            <path d="M20 102 Q90 70 160 102 Z" fill="#fde047" stroke="#eab308" stroke-width="2" />
+            <!-- Perisai Emas Keberanian -->
+            <path d="M90 30 L118 42 L114 72 Q108 88 90 96 Q72 88 66 72 L62 42 Z" fill="#facc15" stroke="#b45309" stroke-width="3" />
+            <path d="M90 38 L110 47 L107 69 Q102 81 90 88 Q78 81 73 69 L70 47 Z" fill="#f97316" />
+            <!-- Bintang di Tengah Perisai -->
+            <polygon points="90,48 94,58 105,58 96,65 99,75 90,69 81,75 84,65 75,58 86,58" fill="#ffffff" />
+            <!-- Kilauan -->
+            <circle cx="48" cy="48" r="4" fill="#facc15" />
+            <circle cx="134" cy="44" r="5" fill="#facc15" />
+            <!-- Air Laut -->
+            <path d="M12 104 Q50 96 90 104 Q130 112 168 104 L168 118 L12 118 Z" fill="#0284c7" />
+          </svg>
+        `,
+        perasaan: `
+          <svg viewBox="0 0 180 130" class="w-full h-32 mx-auto">
+            <!-- Awan Ceria -->
+            <circle cx="48" cy="42" r="12" fill="#ffffff" />
+            <circle cx="60" cy="40" r="14" fill="#ffffff" />
+            <circle cx="72" cy="43" r="11" fill="#ffffff" />
+            <!-- Pasir Pulau -->
+            <path d="M20 102 Q90 70 160 102 Z" fill="#fde047" stroke="#eab308" stroke-width="2" />
+            <!-- Kristal Hati Bercahaya -->
+            <path d="M90 90 C90 90 58 68 58 48 C58 36 68 28 78 28 C84 28 88 32 90 36 C92 32 96 28 102 28 C112 28 122 36 122 48 C122 68 90 90 90 90 Z" fill="#fb7185" stroke="#e11d48" stroke-width="2.5" />
+            <!-- Senyuman Comel pada Hati -->
+            <circle cx="82" cy="50" r="2.5" fill="#ffffff" />
+            <circle cx="98" cy="50" r="2.5" fill="#ffffff" />
+            <path d="M84 57 Q90 63 96 57" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Air Laut -->
+            <path d="M12 104 Q50 96 90 104 Q130 112 168 104 L168 118 L12 118 Z" fill="#0284c7" />
+          </svg>
+        `
+      },
+
+      // Lencana Pencapaian SVG
+      badgeIcon(colorBg, colorRing, emoji) {
+        return `
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full flex items-center justify-center shadow-lg border-4 ${colorRing} ${colorBg}">
+            <span class="text-3xl sm:text-4xl drop-shadow">${emoji}</span>
+          </div>
+        `;
+      }
+    };
+
+    /* ==========================================================================
+       BANK DATA PULAU, LENCANA & 24 SOALAN KATA ADJEKTIF TAHUN 3
+       ========================================================================== */
+    const GAME_DATA = {
+      islands: [
+        {
+          id: 'warna',
+          name: 'Pulau Warna',
+          subtitle: 'Kata Adjektif Warna',
+          shortDesc: 'Teroka pelangi dan permata untuk mengenal perkataan yang menerangkan warna benda.',
+          themeColor: 'from-sky-400 to-blue-600',
+          borderColor: 'border-sky-300',
+          badgeBg: 'bg-gradient-to-br from-pink-400 via-amber-300 to-sky-400',
+          badgeRing: 'border-amber-200',
+          badgeEmoji: '🌈',
+          badgeTitle: 'Peneroka Pulau Warna',
+          badgeDesc: 'Berjaya menamatkan semua cabaran Kata Adjektif Warna!',
+          questions: [
+            {
+              q: 'Langit pada waktu tengah hari yang cerah berwarna _____.',
+              options: ['biru', 'tinggi', 'gembira', 'rajin'],
+              answer: 'biru',
+              explanation: "'Biru' ialah kata adjektif warna yang menerangkan warna langit yang cerah."
+            },
+            {
+              q: 'Ibu membeli sebiji tembikai yang isinya berwarna _____ menyala.',
+              options: ['merah', 'panjang', 'sedih', 'berani'],
+              answer: 'merah',
+              explanation: "'Merah' ialah kata adjektif warna bagi isi buah tembikai yang masak."
+            },
+            {
+              q: 'Daun-daun pokok di taman itu kelihatan _____ dan segar selepas hujan.',
+              options: ['hijau', 'lebar', 'takut', 'pantas'],
+              answer: 'hijau',
+              explanation: "'Hijau' ialah kata adjektif warna yang menggambarkan warna daun pokok yang segar."
+            },
+            {
+              q: 'Buah pisang yang sudah masak biasanya berwarna _____.',
+              options: ['kuning', 'rendah', 'marah', 'rajin'],
+              answer: 'kuning',
+              explanation: "'Kuning' ialah kata adjektif warna untuk buah pisang yang telah masak."
+            },
+            {
+              q: 'Manakah antara berikut merupakan kata adjektif warna?',
+              options: ['Ungu', 'Besar', 'Sayang', 'Laju'],
+              answer: 'Ungu',
+              explanation: "'Ungu' ialah kata adjektif warna. 'Besar' ialah ukuran, 'sayang' ialah perasaan, dan 'laju' ialah sifat."
+            },
+            {
+              q: 'Awan mendung berwarna _____ menandakan hari akan hujan lebat.',
+              options: ['kelabu', 'nipis', 'bangga', 'jujur'],
+              answer: 'kelabu',
+              explanation: "'Kelabu' ialah kata adjektif warna yang menerangkan warna awan mendung."
+            }
+          ]
+        },
+        {
+          id: 'ukuran',
+          name: 'Pulau Ukuran',
+          subtitle: 'Kata Adjektif Ukuran',
+          shortDesc: 'Ukur menara tinggi dan batu besar untuk menguasai kata adjektif ukuran.',
+          themeColor: 'from-amber-400 to-orange-500',
+          borderColor: 'border-amber-300',
+          badgeBg: 'bg-gradient-to-br from-amber-300 to-orange-500',
+          badgeRing: 'border-yellow-200',
+          badgeEmoji: '📏',
+          badgeTitle: 'Pakar Pulau Ukuran',
+          badgeDesc: 'Berjaya menamatkan semua cabaran Kata Adjektif Ukuran!',
+          questions: [
+            {
+              q: 'Bangunan Menara Berkembar Petronas sangat _____.',
+              options: ['tinggi', 'biru', 'gembira', 'baik'],
+              answer: 'tinggi',
+              explanation: "'Tinggi' ialah kata adjektif ukuran yang menerangkan ketinggian bangunan."
+            },
+            {
+              q: 'Pembaris kayu itu lebih _____ daripada pensel warna adik.',
+              options: ['panjang', 'kuning', 'takut', 'rajin'],
+              answer: 'panjang',
+              explanation: "'Panjang' ialah kata adjektif ukuran yang membandingkan ukuran pembaris dengan pensel."
+            },
+            {
+              q: 'Gajah ialah haiwan darat yang berbadan sangat _____.',
+              options: ['besar', 'merah', 'sedih', 'sopan'],
+              answer: 'besar',
+              explanation: "'Besar' ialah kata adjektif ukuran yang menggambarkan saiz badan gajah."
+            },
+            {
+              q: 'Kamus Bahasa Melayu itu sangat _____ kerana mempunyai banyak muka surat.',
+              options: ['tebal', 'hijau', 'marah', 'berani'],
+              answer: 'tebal',
+              explanation: "'Tebal' ialah kata adjektif ukuran yang menerangkan ketebalan buku kamus."
+            },
+            {
+              q: 'Lorong di belakang kedai itu agak _____ untuk dilalui oleh lori.',
+              options: ['sempit', 'putih', 'rindu', 'bijak'],
+              answer: 'sempit',
+              explanation: "'Sempit' ialah kata adjektif ukuran yang menerangkan ruang lorong yang kecil dan tidak luas."
+            },
+            {
+              q: 'Manakah antara perkataan berikut ialah kata adjektif ukuran?',
+              options: ['Rendah', 'Hitam', 'Kecewa', 'Jujur'],
+              answer: 'Rendah',
+              explanation: "'Rendah' ialah kata adjektif ukuran. 'Hitam' ialah warna, 'kecewa' ialah perasaan, dan 'jujur' ialah sifat."
+            }
+          ]
+        },
+        {
+          id: 'sifat',
+          name: 'Pulau Sifat',
+          subtitle: 'Kata Adjektif Sifat / Keadaan',
+          shortDesc: 'Raih perisai emas dengan mengenal pasti sifat dan keadaan sesuatu benda atau orang.',
+          themeColor: 'from-cyan-500 to-sky-700',
+          borderColor: 'border-cyan-300',
+          badgeBg: 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500',
+          badgeRing: 'border-amber-100',
+          badgeEmoji: '🛡️',
+          badgeTitle: 'Wira Pulau Sifat',
+          badgeDesc: 'Berjaya menamatkan semua cabaran Kata Adjektif Sifat!',
+          questions: [
+            {
+              q: 'Amir murid yang _____ mengulang kaji pelajaran pada setiap malam.',
+              options: ['rajin', 'kuning', 'panjang', 'takut'],
+              answer: 'rajin',
+              explanation: "'Rajin' ialah kata adjektif sifat yang menerangkan sikap positif Amir."
+            },
+            {
+              q: 'Ahli bomba itu sangat _____ menyelamatkan kucing yang terperangkap di atas pokok.',
+              options: ['berani', 'biru', 'tebal', 'sedih'],
+              answer: 'berani',
+              explanation: "'Berani' ialah kata adjektif sifat yang menunjukkan sikap tidak gentar menghadapi bahaya."
+            },
+            {
+              q: 'Kita mestilah bersikap _____ dan bercakap benar kepada ibu bapa serta guru.',
+              options: ['jujur', 'merah', 'luas', 'marah'],
+              answer: 'jujur',
+              explanation: "'Jujur' ialah kata adjektif sifat yang bermaksud lurus hati dan tidak berbohong."
+            },
+            {
+              q: 'Arnab dapat berlari dengan sangat _____ berbanding kura-kura.',
+              options: ['pantas', 'hijau', 'nipis', 'rindu'],
+              answer: 'pantas',
+              explanation: "'Pantas' ialah kata adjektif sifat (keadaan) yang menerangkan kelajuan larian arnab."
+            },
+            {
+              q: 'Bilik darjah Tahun 3 Melur sentiasa _____ dan ceria kerana muridnya bekerjasama.',
+              options: ['bersih', 'ungu', 'pendek', 'kecewa'],
+              answer: 'bersih',
+              explanation: "'Bersih' ialah kata adjektif sifat/keadaan yang menggambarkan bilik darjah yang bebas daripada kotoran."
+            },
+            {
+              q: 'Manakah antara berikut ialah kata adjektif sifat?',
+              options: ['Bijak', 'Jingga', 'Kecil', 'Gembira'],
+              answer: 'Bijak',
+              explanation: "'Bijak' ialah kata adjektif sifat. 'Jingga' ialah warna, 'kecil' ialah ukuran, dan 'gembira' ialah perasaan."
+            }
+          ]
+        },
+        {
+          id: 'perasaan',
+          name: 'Pulau Perasaan',
+          subtitle: 'Kata Adjektif Perasaan',
+          shortDesc: 'Selami hati yang ceria untuk memahami perkataan yang menggambarkan perasaan.',
+          themeColor: 'from-orange-400 to-rose-500',
+          borderColor: 'border-orange-300',
+          badgeBg: 'bg-gradient-to-br from-rose-400 via-orange-400 to-amber-300',
+          badgeRing: 'border-rose-200',
+          badgeEmoji: '💖',
+          badgeTitle: 'Sahabat Pulau Perasaan',
+          badgeDesc: 'Berjaya menamatkan semua cabaran Kata Adjektif Perasaan!',
+          questions: [
+            {
+              q: 'Aina berasa sangat _____ kerana mendapat tempat pertama dalam pertandingan bercerita.',
+              options: ['gembira', 'biru', 'tinggi', 'rajin'],
+              answer: 'gembira',
+              explanation: "'Gembira' ialah kata adjektif perasaan yang menunjukkan rasa suka hati atas kejayaan."
+            },
+            {
+              q: 'Adik berasa _____ apabila mendengar bunyi guruh yang kuat pada waktu malam.',
+              options: ['takut', 'kuning', 'panjang', 'bersih'],
+              answer: 'takut',
+              explanation: "'Takut' ialah kata adjektif perasaan yang menggambarkan rasa gentar atau bimbang."
+            },
+            {
+              q: 'Ibu dan ayah berasa amat _____ melihat kejayaan kakak di pentas sekolah.',
+              options: ['bangga', 'merah', 'lebar', 'laju'],
+              answer: 'bangga',
+              explanation: "'Bangga' ialah kata adjektif perasaan yang menunjukkan rasa megah dan gembira terhadap kejayaan."
+            },
+            {
+              q: 'Haziq berasa _____ kerana kucing kesayangannya hilang sejak semalam.',
+              options: ['sedih', 'hijau', 'tebal', 'berani'],
+              answer: 'sedih',
+              explanation: "'Sedih' ialah kata adjektif perasaan yang menerangkan rasa dukacita."
+            },
+            {
+              q: 'Siti amat _____ akan datuk dan neneknya yang tinggal di kampung.',
+              options: ['rindu', 'putih', 'sempit', 'jujur'],
+              answer: 'rindu',
+              explanation: "'Rindu' ialah kata adjektif perasaan yang menunjukkan keinginan untuk bertemu orang yang disayangi."
+            },
+            {
+              q: 'Manakah antara perkataan berikut merupakan kata adjektif perasaan?',
+              options: ['Sayang', 'Kelabu', 'Besar', 'Sopan'],
+              answer: 'Sayang',
+              explanation: "'Sayang' ialah kata adjektif perasaan. 'Kelabu' ialah warna, 'besar' ialah ukuran, dan 'sopan' ialah sifat."
+            }
+          ]
+        }
+      ],
+      grandBadge: {
+        id: 'kapten_agung',
+        title: 'Kapten Agung Bahasa Melayu',
+        desc: 'Menamatkan kesemua 4 pulau dalam Pengembaraan Lautan JOM BACA!',
+        emoji: '👑',
+        badgeBg: 'bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-500',
+        badgeRing: 'border-yellow-100'
+      }
+    };
+
+    /* ==========================================================================
+       SISTEM KONFETI KANVAS RINGAN & CERIA
+       ========================================================================== */
+    class ConfettiManager {
+      constructor() {
+        this.canvas = document.getElementById('confetti-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.running = false;
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      }
+
+      resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      }
+
+      launch(count = 90) {
+        const colors = ['#facc15', '#f97316', '#0284c7', '#38bdf8', '#22c55e', '#fb7185', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: Math.random() * this.canvas.width,
+            y: -20 - Math.random() * 120,
+            w: 8 + Math.random() * 7,
+            h: 6 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            vx: (Math.random() - 0.5) * 5,
+            vy: 2.5 + Math.random() * 4.5,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 10
+          });
+        }
+        if (!this.running) {
+          this.running = true;
+          this.loop();
+        }
+      }
+
+      loop() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        this.particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          this.ctx.save();
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          this.ctx.restore();
+        });
+        this.particles = this.particles.filter(p => p.y < this.canvas.height + 30);
+        if (this.particles.length > 0) {
+          requestAnimationFrame(() => this.loop());
+        } else {
+          this.running = false;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    }
+
+    /* ==========================================================================
+       PENGURUS PERMAINAN UTAMA (STATE, SIMPANAN SESI & PAPARAN SKRIN)
+       ========================================================================== */
+    class AdventureGame {
+      constructor() {
+        this.sound = new SoundEngine();
+        this.confetti = new ConfettiManager();
+        this.storageKey = 'jom_baca_kata_adjektif_v1';
+        this.memoryFallback = null;
+
+        // Keadaan sesi permainan
+        this.state = this.loadSession();
+
+        // Keadaan kuiz semasa
+        this.activeIsland = null;
+        this.currentQIndex = 0;
+        this.currentIslandScore = 0;
+        this.currentCorrectCount = 0;
+        this.currentShuffledOptions = [];
+        this.answeredCurrent = false;
+        this.selectedOption = null;
+
+        this.updateTopBar();
+        this.renderHome();
+      }
+
+      // Struktur keadaan lalai
+      getDefaultState() {
+        return {
+          islands: {
+            warna: { completed: false, bestScore: 0, stars: 0 },
+            ukuran: { completed: false, bestScore: 0, stars: 0 },
+            sifat: { completed: false, bestScore: 0, stars: 0 },
+            perasaan: { completed: false, bestScore: 0, stars: 0 }
+          },
+          badges: {
+            warna: false,
+            ukuran: false,
+            sifat: false,
+            perasaan: false,
+            kapten_agung: false
+          }
+        };
+      }
+
+      // Simpan skor sementara dalam sessionStorage (dengan fallback memori)
+      saveSession() {
+        this.memoryFallback = JSON.parse(JSON.stringify(this.state));
+        try {
+          sessionStorage.setItem(this.storageKey, JSON.stringify(this.state));
+        } catch (e) {
+          // Abaikan jika pelayar menyekat sessionStorage
+        }
+      }
+
+      loadSession() {
+        try {
+          const raw = sessionStorage.getItem(this.storageKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.islands && parsed.badges) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        return this.memoryFallback || this.getDefaultState();
+      }
+
+      // Kira jumlah markah sesi semasa
+      getTotalScore() {
+        let total = 0;
+        for (const id of Object.keys(this.state.islands)) {
+          const savedBest = this.state.islands[id].bestScore || 0;
+          if (this.activeIsland && this.activeIsland.id === id) {
+            total += Math.max(savedBest, this.currentIslandScore);
+          } else {
+            total += savedBest;
+          }
+        }
+        return total;
+      }
+
+      getCompletedIslandsCount() {
+        return Object.values(this.state.islands).filter(i => i.completed).length;
+      }
+
+      getUnlockedBadgesCount() {
+        return Object.values(this.state.badges).filter(Boolean).length;
+      }
+
+      // Kemas kini bar kawalan atas
+      updateTopBar() {
+        document.getElementById('topbar-score').textContent = this.getTotalScore();
+        document.getElementById('topbar-islands').textContent = `${this.getCompletedIslandsCount()}/4`;
+        document.getElementById('topbar-badges').textContent = `${this.getUnlockedBadgesCount()}/5`;
+      }
+
+      // Kawal kesan bunyi
+      toggleSound() {
+        const isMuted = this.sound.toggleMute();
+        const iconOn = document.getElementById('icon-sound-on');
+        const iconOff = document.getElementById('icon-sound-off');
+        const btn = document.getElementById('btn-sound-toggle');
+        if (isMuted) {
+          iconOn.classList.add('hidden');
+          iconOff.classList.remove('hidden');
+          btn.classList.replace('bg-sky-100', 'bg-rose-50');
+          btn.classList.replace('border-sky-300', 'border-rose-300');
+        } else {
+          iconOn.classList.remove('hidden');
+          iconOff.classList.add('hidden');
+          btn.classList.replace('bg-rose-50', 'bg-sky-100');
+          btn.classList.replace('border-rose-300', 'border-sky-300');
+        }
+      }
+
+      // Papar animasi +10 mata terapung di bar atas
+      showFloatingPlusTen() {
+        const box = document.getElementById('topbar-score-box');
+        if (!box) return;
+        const badge = document.createElement('span');
+        badge.textContent = '+10';
+        badge.className = 'animate-float-score absolute -bottom-6 right-2 font-display font-extrabold text-base sm:text-lg text-emerald-600 drop-shadow-sm pointer-events-none';
+        box.appendChild(badge);
+        setTimeout(() => badge.remove(), 1000);
+      }
+
+      // Utiliti kocok pilihan jawapan secara rawak supaya A, B, C, D bervariasi
+      shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      // Navigasi Skrin
+      goHome() {
+        this.sound.playClick();
+        this.activeIsland = null;
+        this.updateTopBar();
+        this.renderHome();
+      }
+
+      goMap() {
+        this.sound.playClick();
+        this.activeIsland = null;
+        this.updateTopBar();
+        this.renderMap();
+      }
+
+      /* ========================================================================
+         SKRIN 1: HALAMAN UTAMA
+         ======================================================================== */
+      renderHome() {
+        const container = document.getElementById('app-container');
+        const totalScore = this.getTotalScore();
+        const completedCount = this.getCompletedIslandsCount();
+        const hasProgress = totalScore > 0 || completedCount > 0;
+
+        container.innerHTML = `
+          <section class="screen-enter bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-sky-200 shadow-xl p-5 sm:p-9 text-center relative overflow-hidden">
+            <!-- Jalur Hiasan Kuning-Oren Atas -->
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-sky-400 via-amber-400 to-orange-500"></div>
+
+            <!-- Lencana Projek -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 border-2 border-sky-300 text-sky-900 font-extrabold text-xs sm:text-sm mb-3 shadow-sm">
+              <span>⛵</span>
+              <span>PROJEK PENDIDIKAN JOM BACA! • TAHUN 3</span>
+            </div>
+
+            <!-- Tajuk Utama Permainan -->
+            <h1 class="font-display font-bold text-3xl sm:text-5xl text-sky-900 tracking-tight leading-tight">
+              MISI KATA ADJEKTIF:
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-amber-500 to-sky-600 mt-1">
+                PENGEMBARAAN LAUTAN
+              </span>
+            </h1>
+
+            <!-- Ilustrasi Kapal Layar Pengembaraan -->
+            <div class="my-4 sm:my-6">
+              ${SVG_ASSETS.heroShip}
+            </div>
+
+            <!-- Kotak Arahan Ringkas Mesra Murid Tahun 3 -->
+            <div class="max-w-2xl mx-auto bg-gradient-to-br from-sky-50 to-amber-50 border-2 border-sky-200 rounded-3xl p-4 sm:p-5 mb-6 shadow-inner">
+              <p class="text-sm sm:text-lg font-bold text-slate-700 leading-relaxed">
+                Selamat datang, <span class="text-sky-700 font-extrabold">Kelasi Cilik!</span> Belayar ke empat buah pulau misteri (<span class="text-sky-700">Pulau Warna</span>, <span class="text-orange-600">Pulau Ukuran</span>, <span class="text-cyan-700">Pulau Sifat</span>, dan <span class="text-rose-600">Pulau Perasaan</span>) untuk mengumpul mata dan membuka kunci lencana harta karun!
+              </p>
+            </div>
+
+            <!-- Butang Utama -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <button onclick="game.goMap()" class="btn-3d btn-orange w-full sm:w-auto text-white font-display font-bold text-xl sm:text-2xl px-9 py-4 rounded-3xl flex items-center justify-center gap-3">
+                <span>${hasProgress ? 'TERUSKAN PENGEMBARAAN' : 'MULA BERMAIN'}</span>
+                <span class="text-2xl">🧭</span>
+              </button>
+
+              ${hasProgress ? `
+                <button onclick="game.openConfirmModal()" class="btn-3d bg-white hover:bg-rose-50 border-2 border-slate-300 text-slate-700 font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-3xl">
+                  Set Semula Sesi
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Petunjuk Jenis Kata Adjektif Ringkas -->
+            <div class="mt-7 pt-5 border-t-2 border-sky-100 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs sm:text-sm font-extrabold">
+              <div class="bg-sky-50 text-sky-800 py-2 px-3 rounded-2xl border border-sky-200">🌈 Kata Adjektif Warna</div>
+              <div class="bg-amber-50 text-amber-900 py-2 px-3 rounded-2xl border border-amber-200">📏 Kata Adjektif Ukuran</div>
+              <div class="bg-cyan-50 text-cyan-900 py-2 px-3 rounded-2xl border border-cyan-200">🛡️ Kata Adjektif Sifat</div>
+              <div class="bg-orange-50 text-orange-900 py-2 px-3 rounded-2xl border border-orange-200">💖 Kata Adjektif Perasaan</div>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ========================================================================
+         SKRIN 2: PILIHAN MISI (PETA KEPULAUAN LAUTAN)
+         ======================================================================== */
+      renderMap() {
+        const container = document.getElementById('app-container');
+        const completedCount = this.getCompletedIslandsCount();
+        const allCompleted = completedCount === 4;
+
+        const islandCardsHtml = GAME_DATA.islands.map(island => {
+          const progress = this.state.islands[island.id];
+          const isDone = progress.completed;
+          const starsHtml = [1, 2, 3].map(s =>
+            `<span class="text-lg sm:text-xl ${s <= progress.stars ? 'text-amber-400 drop-shadow-sm' : 'text-slate-300'}">★</span>`
+          ).join('');
+
+          return `
+            <div class="island-card bg-white/95 rounded-3xl border-4 ${isDone ? 'border-emerald-400' : island.borderColor} shadow-lg p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+              <!-- Lencana Status Penjuru Atas -->
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${isDone ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-sky-100 text-sky-800 border border-sky-200'}">
+                  ${isDone ? `✅ Selesai • ${progress.bestScore}/60 Mata` : '⚓ Belum Diteroka'}
+                </span>
+                <div class="flex items-center gap-0.5" title="Penarafan Bintang">
+                  ${starsHtml}
+                </div>
+              </div>
+
+              <!-- Ilustrasi SVG Pulau -->
+              <div class="my-1 bg-gradient-to-b from-sky-100/70 to-sky-200/50 rounded-2xl p-2 border border-sky-200/80">
+                ${SVG_ASSETS.islands[island.id]}
+              </div>
+
+              <!-- Nama & Penerangan Pulau -->
+              <div class="mt-2 mb-4 text-center">
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-sky-950">${island.name}</h3>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 mt-0.5 mb-2">
+                  ${island.subtitle}
+                </span>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600 leading-snug">
+                  ${island.shortDesc}
+                </p>
+              </div>
+
+              <!-- Butang Belayar ke Pulau -->
+              <button onclick="game.startIsland('${island.id}')" class="btn-3d ${isDone ? 'btn-blue' : 'btn-orange'} w-full text-white font-display font-bold text-base sm:text-lg py-3 px-4 rounded-2xl flex items-center justify-center gap-2">
+                <span>${isDone ? 'Teroka Semula Pulau' : 'Belayar ke Pulau Ini'}</span>
+                <span>⛵</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <section class="screen-enter">
+            <!-- Pengepala Peta Kepulauan -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-sky-200 p-4 sm:p-6 mb-5 shadow-md flex flex-col md:flex-row items-center justify-between gap-4">
+              <div class="text-center md:text-left">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-600">Peta Kepulauan Kata Adjektif</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-sky-950">Pilih Pulau Destinasi Kamu!</h2>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600">Klik mana-mana pulau di bawah untuk memulakan misi kuiz (6 soalan setiap pulau).</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button onclick="game.goHome()" class="btn-3d bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-800 font-display font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl">
+                  🏠 Menu Utama
+                </button>
+                <button onclick="game.openBadgesModal()" class="btn-3d btn-yellow text-amber-950 font-display font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl">
+                  🏅 Lencana Saya (${this.getUnlockedBadgesCount()}/5)
+                </button>
+                ${allCompleted ? `
+                  <button onclick="game.renderGrandVictory()" class="btn-3d btn-orange text-white font-display font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl animate-bounce">
+                    🏆 Keputusan Agung!
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Grid 4 Pulau -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              ${islandCardsHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ========================================================================
+         SKRIN 3: AKTIVITI PERMAINAN (KUIZ INTERAKTIF)
+         ======================================================================== */
+      startIsland(islandId) {
+        this.sound.playClick();
+        const island = GAME_DATA.islands.find(i => i.id === islandId);
+        if (!island) return;
+
+        this.activeIsland = island;
+        this.currentQIndex = 0;
+        this.currentIslandScore = 0;
+        this.currentCorrectCount = 0;
+        this.prepareQuestion();
+        this.renderQuiz();
+      }
+
+      prepareQuestion() {
+        const questionObj = this.activeIsland.questions[this.currentQIndex];
+        this.currentShuffledOptions = this.shuffleArray(questionObj.options);
+        this.answeredCurrent = false;
+        this.selectedOption = null;
+      }
+
+      renderQuiz() {
+        const container = document.getElementById('app-container');
+        const island = this.activeIsland;
+        const qIndex = this.currentQIndex;
+        const totalQ = island.questions.length;
+        const questionObj = island.questions[qIndex];
+
+        // Peratus kemajuan kapal layar menuju ke pulau (0% -> 100%)
+        const completedSteps = this.answeredCurrent ? qIndex + 1 : qIndex;
+        const shipPercent = Math.min(92, Math.round((completedSteps / totalQ) * 88));
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        const optionsHtml = this.currentShuffledOptions.map((optText, idx) => {
+          const letter = letters[idx];
+          let btnClasses = 'bg-white hover:bg-sky-50 border-sky-300 text-sky-950';
+          let badgeClasses = 'bg-sky-100 text-sky-800 border-sky-300';
+          let statusIcon = '';
+          let animClass = '';
+
+          if (this.answeredCurrent) {
+            const isCorrectOpt = optText === questionObj.answer;
+            const isSelectedOpt = optText === this.selectedOption;
+
+            if (isCorrectOpt) {
+              btnClasses = 'bg-emerald-500 border-emerald-700 text-white';
+              badgeClasses = 'bg-white text-emerald-700 border-emerald-200';
+              statusIcon = '<span class="text-xl sm:text-2xl ml-auto">✅</span>';
+              if (isSelectedOpt) animClass = 'animate-correct';
+            } else if (isSelectedOpt) {
+              btnClasses = 'bg-rose-500 border-rose-700 text-white';
+              badgeClasses = 'bg-white text-rose-700 border-rose-200';
+              statusIcon = '<span class="text-xl sm:text-2xl ml-auto">❌</span>';
+              animClass = 'animate-wrong';
+            } else {
+              btnClasses = 'bg-slate-100 border-slate-200 text-slate-400 opacity-75';
+              badgeClasses = 'bg-slate-200 text-slate-500 border-slate-300';
+            }
+          }
+
+          return `
+            <button
+              onclick="game.handleAnswer(${idx})"
+              ${this.answeredCurrent ? 'disabled' : ''}
+              class="btn-3d ${animClass} w-full text-left p-3.5 sm:p-4 rounded-2xl border-3 border-2 ${btnClasses} font-display font-bold text-lg sm:text-xl flex items-center gap-3.5 transition-all"
+            >
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 ${badgeClasses} flex items-center justify-center text-base sm:text-lg font-extrabold shrink-0">
+                ${letter}
+              </span>
+              <span class="leading-snug">${optText}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join('');
+
+        // Kotak Maklum Balas Serta-Merta
+        let feedbackHtml = '';
+        if (this.answeredCurrent) {
+          const isCorrect = this.selectedOption === questionObj.answer;
+          const isLastQuestion = qIndex === totalQ - 1;
+
+          feedbackHtml = `
+            <div class="mt-5 p-4 sm:p-5 rounded-3xl border-3 border-2 ${isCorrect ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-amber-50 border-orange-400 text-slate-900'} screen-enter">
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-2xl ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-orange-500 text-white'} flex items-center justify-center text-2xl shrink-0 shadow">
+                  ${isCorrect ? '🌟' : '💡'}
+                </div>
+                <div class="flex-1">
+                  <h4 class="font-display font-bold text-lg sm:text-xl ${isCorrect ? 'text-emerald-800' : 'text-orange-800'}">
+                    ${isCorrect ? 'Tahniah! Jawapan kamu tepat! (+10 Mata)' : `Kurang tepat! Jawapan sebenar ialah "${questionObj.answer}".`}
+                  </h4>
+                  <p class="text-sm sm:text-base font-bold text-slate-700 mt-1 leading-relaxed">
+                    ${questionObj.explanation}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 flex justify-end">
+                <button onclick="game.nextQuestion()" class="btn-3d ${isCorrect ? 'btn-orange' : 'btn-blue'} w-full sm:w-auto text-white font-display font-bold text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center justify-center gap-2">
+                  <span>${isLastQuestion ? 'Lihat Keputusan Misi' : 'Soalan Seterusnya'}</span>
+                  <span>➡️</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <section class="screen-enter">
+            <!-- Bar Atas Kuiz: Nama Pulau, Kemajuan Kapal, Markah Pulau & Navigasi -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-sky-200 p-4 sm:p-5 mb-4 shadow-md">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-xl bg-gradient-to-r ${island.themeColor} text-white font-display font-bold text-sm sm:text-base shadow-sm">
+                    ${island.name}
+                  </span>
+                  <span class="font-display font-bold text-sm sm:text-base text-sky-900 bg-sky-100 px-3 py-1 rounded-xl">
+                    Soalan ${qIndex + 1} / ${totalQ}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <span class="font-display font-bold text-sm sm:text-base text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-xl">
+                    Markah Pulau: ${this.currentIslandScore} / 60
+                  </span>
+                  <button onclick="game.goMap()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 hover:text-sky-900 font-bold text-xs sm:text-sm border border-slate-300 transition-colors">
+                    🗺️ Peta Pulau
+                  </button>
+                </div>
+              </div>
+
+              <!-- Laluan Pelayaran Kapal ke Pulau -->
+              <div class="relative h-12 bg-gradient-to-r from-sky-100 via-sky-200 to-cyan-100 rounded-2xl border-2 border-sky-300 px-3 flex items-center overflow-hidden">
+                <!-- Garisan Putus-Putus Laluan Laut -->
+                <div class="w-full border-b-4 border-dashed border-sky-500/60"></div>
+                <!-- Ikon Kapal Layar Bergerak -->
+                <div class="absolute top-0.5 transition-all duration-500 ease-out" style="left: calc(${shipPercent}% + 6px);">
+                  ${SVG_ASSETS.miniShip}
+                </div>
+                <!-- Ikon Pulau Destinasi di Hujung Kanan -->
+                <div class="absolute right-2.5 text-2xl sm:text-3xl" title="${island.name}">
+                  🏝️
+                </div>
+              </div>
+            </div>
+
+            <!-- Kad Soalan & 4 Pilihan Jawapan -->
+            <div class="bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-sky-200 p-5 sm:p-8 shadow-xl">
+              <div class="mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">${island.subtitle}</span>
+              </div>
+
+              <h2 class="font-display font-bold text-xl sm:text-3xl text-slate-900 leading-snug mb-6 bg-sky-50/90 p-4 sm:p-5 rounded-2xl border-2 border-sky-100">
+                ${questionObj.q}
+              </h2>
+
+              <!-- Grid Pilihan Jawapan A, B, C, D -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                ${optionsHtml}
+              </div>
+
+              <!-- Maklum Balas Serta-Merta -->
+              ${feedbackHtml}
+            </div>
+          </section>
+        `;
+      }
+
+      // Kendali pilihan jawapan murid
+      handleAnswer(optionIndex) {
+        if (this.answeredCurrent) return;
+
+        const questionObj = this.activeIsland.questions[this.currentQIndex];
+        const chosen = this.currentShuffledOptions[optionIndex];
+        this.answeredCurrent = true;
+        this.selectedOption = chosen;
+
+        if (chosen === questionObj.answer) {
+          this.currentIslandScore += 10;
+          this.currentCorrectCount += 1;
+          this.sound.playCorrect();
+          this.showFloatingPlusTen();
+        } else {
+          this.sound.playWrong();
+        }
+
+        this.updateTopBar();
+        this.renderQuiz();
+      }
+
+      // Ke soalan seterusnya atau paparan keputusan pulau
+      nextQuestion() {
+        this.sound.playClick();
+        if (this.currentQIndex < this.activeIsland.questions.length - 1) {
+          this.currentQIndex += 1;
+          this.prepareQuestion();
+          this.renderQuiz();
+        } else {
+          this.finishIsland();
+        }
+      }
+
+      /* ========================================================================
+         SKRIN 4: KEPUTUSAN AKHIR PULAU & LENCANA PULAU
+         ======================================================================== */
+      finishIsland() {
+        const island = this.activeIsland;
+        const prevState = this.state.islands[island.id];
+
+        // Kira penarafan bintang (1 hingga 3 bintang)
+        let earnedStars = 1;
+        if (this.currentIslandScore >= 50) earnedStars = 3;
+        else if (this.currentIslandScore >= 30) earnedStars = 2;
+
+        // Simpan skor terbaik & buka kunci lencana pulau
+        this.state.islands[island.id] = {
+          completed: true,
+          bestScore: Math.max(prevState.bestScore, this.currentIslandScore),
+          stars: Math.max(prevState.stars, earnedStars)
+        };
+        this.state.badges[island.id] = true;
+
+        // Semak jika kesemua 4 pulau telah selesai -> buka kunci Lencana Kapten Agung!
+        const allDone = this.getCompletedIslandsCount() === 4;
+        if (allDone) {
+          this.state.badges.kapten_agung = true;
+        }
+
+        this.saveSession();
+        this.updateTopBar();
+        this.sound.playFanfare();
+        this.confetti.launch(95);
+
+        const container = document.getElementById('app-container');
+        const starsDisplay = [1, 2, 3].map(s =>
+          `<span class="text-4xl sm:text-5xl ${s <= earnedStars ? 'text-amber-400 drop-shadow-md' : 'text-slate-300'}">★</span>`
+        ).join('');
+
+        let encouragement = 'Syabas, Kelasi Cilik! Usaha yang sangat baik!';
+        if (this.currentIslandScore === 60) {
+          encouragement = 'Luar biasa! Kamu menjawab semua soalan dengan sempurna!';
+        } else if (this.currentIslandScore >= 40) {
+          encouragement = 'Hebat sekali! Kamu semakin mahir mengenal Kata Adjektif!';
+        }
+
+        container.innerHTML = `
+          <section class="screen-enter bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-amber-300 shadow-2xl p-6 sm:p-9 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-amber-400 via-orange-500 to-sky-500"></div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs sm:text-sm mb-2">
+              MISI PULAU SELESAI! 🎉
+            </span>
+
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-sky-950">
+              Tahniah! Kamu Menawan ${island.name}!
+            </h2>
+            <p class="text-sm sm:text-base font-bold text-slate-600 mt-1">${encouragement}</p>
+
+            <!-- Penarafan Bintang -->
+            <div class="my-4 flex justify-center gap-2">
+              ${starsDisplay}
+            </div>
+
+            <!-- Statistik Markah Pulau -->
+            <div class="grid grid-cols-2 gap-3 max-w-md mx-auto my-5">
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+                <span class="block text-xs font-extrabold uppercase text-amber-800">Markah Pulau</span>
+                <span class="font-display font-bold text-2xl sm:text-3xl text-amber-950">${this.currentIslandScore} / 60</span>
+              </div>
+              <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3.5">
+                <span class="block text-xs font-extrabold uppercase text-sky-800">Jawapan Betul</span>
+                <span class="font-display font-bold text-2xl sm:text-3xl text-sky-950">${this.currentCorrectCount} / 6</span>
+              </div>
+            </div>
+
+            <!-- Lencana Pulau Dibuka Kunci -->
+            <div class="max-w-md mx-auto bg-gradient-to-br from-amber-50 via-yellow-50 to-orange-50 border-3 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 mb-6 shadow-inner">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-amber-300 text-amber-950 mb-2">
+                🏅 Lencana Pencapaian Dibuka!
+              </span>
+              ${SVG_ASSETS.badgeIcon(island.badgeBg, island.badgeRing, island.badgeEmoji)}
+              <h3 class="font-display font-bold text-lg sm:text-xl text-sky-950 mt-2">${island.badgeTitle}</h3>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">${island.badgeDesc}</p>
+            </div>
+
+            <!-- Butang Tindakan -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button onclick="game.startIsland('${island.id}')" class="btn-3d bg-white hover:bg-sky-50 border-2 border-sky-300 text-sky-900 font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl w-full sm:w-auto">
+                🔄 Main Semula Pulau Ini
+              </button>
+
+              ${allDone ? `
+                <button onclick="game.renderGrandVictory()" class="btn-3d btn-orange text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl w-full sm:w-auto">
+                  🏆 Lihat Keputusan Keseluruhan!
+                </button>
+              ` : `
+                <button onclick="game.goMap()" class="btn-3d btn-orange text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl w-full sm:w-auto">
+                  🗺️ Kembali ke Peta Pulau
+                </button>
+              `}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ========================================================================
+         SKRIN 5: KEPUTUSAN KESELURUHAN (TAMAT KEEMPAT-EMPAT MISI PULAU)
+         ======================================================================== */
+      renderGrandVictory() {
+        this.sound.playFanfare();
+        this.confetti.launch(140);
+        this.activeIsland = null;
+        this.updateTopBar();
+
+        const totalScore = this.getTotalScore();
+        const grand = GAME_DATA.grandBadge;
+        const container = document.getElementById('app-container');
+
+        const summaryRows = GAME_DATA.islands.map(island => {
+          const st = this.state.islands[island.id];
+          const stars = [1, 2, 3].map(s =>
+            `<span class="${s <= st.stars ? 'text-amber-400' : 'text-slate-300'}">★</span>`
+          ).join('');
+          return `
+            <div class="flex items-center justify-between bg-sky-50/90 border-2 border-sky-200 rounded-2xl px-4 py-2.5">
+              <div class="flex items-center gap-2.5 text-left">
+                <span class="text-2xl">${island.badgeEmoji}</span>
+                <div>
+                  <p class="font-display font-bold text-sm sm:text-base text-sky-950">${island.name}</p>
+                  <p class="text-xs font-semibold text-slate-500">${island.subtitle}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="font-display font-bold text-base sm:text-lg text-amber-800">${st.bestScore} / 60</span>
+                <div class="text-sm leading-none">${stars}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <section class="screen-enter bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-amber-400 shadow-2xl p-6 sm:p-9 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-3.5 bg-gradient-to-r from-sky-400 via-amber-400 to-orange-500"></div>
+
+            <span class="inline-block px-4 py-1 rounded-full bg-amber-300 text-amber-950 font-extrabold text-xs sm:text-sm mb-2 shadow-sm">
+              🏆 PENGEMBARAAN LAUTAN TAMAT! • JOM BACA!
+            </span>
+
+            <h2 class="font-display font-bold text-2xl sm:text-4xl text-sky-950">
+              Syabas, Kapten Agung Bahasa Melayu!
+            </h2>
+            <p class="text-sm sm:text-base font-bold text-slate-600 mt-1 max-w-xl mx-auto">
+              Kamu telah berjaya meneroka keempat-empat pulau dan menguasai Kata Adjektif Warna, Ukuran, Sifat, dan Perasaan!
+            </p>
+
+            <!-- Piala & Lencana Utama -->
+            <div class="max-w-md mx-auto my-5 bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 border-2 border-amber-400 rounded-3xl p-5 shadow-md">
+              ${SVG_ASSETS.badgeIcon(grand.badgeBg, grand.badgeRing, grand.emoji)}
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-amber-950 mt-2">${grand.title}</h3>
+              <div class="mt-3 inline-block bg-white px-6 py-2 rounded-2xl border-2 border-amber-300 shadow-sm">
+                <span class="block text-xs font-extrabold uppercase text-slate-500">Jumlah Markah Keseluruhan</span>
+                <span class="font-display font-bold text-3xl sm:text-4xl text-orange-600">${totalScore} <span class="text-lg text-slate-600">/ 240 Mata</span></span>
+              </div>
+            </div>
+
+            <!-- Rumusan Prestasi Setiap Pulau -->
+            <div class="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
+              ${summaryRows}
+            </div>
+
+            <!-- Butang Kawalan -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button onclick="game.openConfirmModal()" class="btn-3d btn-orange text-white font-display font-bold text-base sm:text-lg px-7 py-3.5 rounded-2xl w-full sm:w-auto">
+                🔄 Main Semula Semua Misi
+              </button>
+              <button onclick="game.goMap()" class="btn-3d btn-blue text-white font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl w-full sm:w-auto">
+                🗺️ Peta Kepulauan
+              </button>
+              <button onclick="game.goHome()" class="btn-3d bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-800 font-display font-bold text-base sm:text-lg px-6 py-3.5 rounded-2xl w-full sm:w-auto">
+                🏠 Menu Utama
+              </button>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ========================================================================
+         PENGURUSAN MODAL LENCANA & PENGESAHAN SET SEMULA
+         ======================================================================== */
+      openBadgesModal() {
+        this.sound.playClick();
+        const grid = document.getElementById('badges-grid');
+
+        const allBadges = [
+          ...GAME_DATA.islands.map(i => ({
+            id: i.id,
+            title: i.badgeTitle,
+            desc: i.badgeDesc,
+            emoji: i.badgeEmoji,
+            bg: i.badgeBg,
+            ring: i.badgeRing
+          })),
+          {
+            id: GAME_DATA.grandBadge.id,
+            title: GAME_DATA.grandBadge.title,
+            desc: GAME_DATA.grandBadge.desc,
+            emoji: GAME_DATA.grandBadge.emoji,
+            bg: GAME_DATA.grandBadge.badgeBg,
+            ring: GAME_DATA.grandBadge.badgeRing
+          }
+        ];
+
+        grid.innerHTML = allBadges.map((b, idx) => {
+          const unlocked = this.state.badges[b.id];
+          const isGrand = idx === allBadges.length - 1;
+          return `
+            <div class="${isGrand ? 'sm:col-span-2' : ''} rounded-2xl border-2 p-4 flex items-center gap-3.5 transition-all ${unlocked ? 'bg-amber-50/90 border-amber-300 shadow-sm' : 'bg-slate-100 border-slate-200 opacity-75'}">
+              <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 border-2 ${unlocked ? `${b.bg} ${b.ring} shadow` : 'bg-slate-200 border-slate-300 grayscale'}">
+                ${unlocked ? b.emoji : '🔒'}
+              </div>
+              <div class="text-left">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-display font-bold text-base sm:text-lg ${unlocked ? 'text-sky-950' : 'text-slate-600'}">${b.title}</h4>
+                </div>
+                <p class="text-xs sm:text-sm font-semibold text-slate-600">${b.desc}</p>
+                <span class="inline-block mt-1 text-[11px] font-extrabold px-2 py-0.5 rounded-full ${unlocked ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                  ${unlocked ? '✅ Dibuka Kunci' : 'Belum Dibuka'}
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const modal = document.getElementById('badges-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      closeBadgesModal() {
+        this.sound.playClick();
+        const modal = document.getElementById('badges-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      openConfirmModal() {
+        this.sound.playClick();
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      closeConfirmModal() {
+        this.sound.playClick();
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      confirmResetSession() {
+        this.sound.playClick();
+        this.state = this.getDefaultState();
+        this.activeIsland = null;
+        this.saveSession();
+        this.updateTopBar();
+        this.closeConfirmModal();
+        this.renderHome();
+      }
+    }
+
+    // Mulakan permainan selepas halaman dimuatkan sepenuhnya
+    let game;
+    window.addEventListener('DOMContentLoaded', () => {
+      game = new AdventureGame();
+    });
+  </script>
+</body>
+</html>
